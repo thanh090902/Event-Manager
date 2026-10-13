@@ -9,11 +9,13 @@ import android.widget.TextView;
 import androidx.annotation.ColorRes;
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
+import androidx.core.widget.TextViewCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.thanh.eventmanageradmin.R;
 import com.thanh.eventmanageradmin.model.Event;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -21,14 +23,30 @@ import java.util.List;
  */
 public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHolder> {
 
-    private final List<Event> events;
+    /**
+     * Callback for when the user taps an event card.
+     */
+    public interface OnEventClickListener {
+        void onEventClick(Event event);
+    }
+
+    private final List<Event> events = new ArrayList<>();
+    private final OnEventClickListener clickListener;
 
     /**
-     * @param events the list to display; the adapter reads it directly, so call
-     *               notifyDataSetChanged() after the list changes
+     * @param clickListener called with the tapped event (used to open the edit screen)
      */
-    public EventAdapter(List<Event> events) {
-        this.events = events;
+    public EventAdapter(OnEventClickListener clickListener) {
+        this.clickListener = clickListener;
+    }
+
+    /**
+     * Replaces the displayed events, e.g. after reloading them from the database.
+     */
+    public void setEvents(List<Event> newEvents) {
+        events.clear();
+        events.addAll(newEvents);
+        notifyDataSetChanged();
     }
 
     @NonNull
@@ -40,7 +58,7 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
     }
 
     /**
-     * Fills a card with the event's details and colours the type label by event type.
+     * Fills a card with the event's details and colours the type label and status line.
      */
     @Override
     public void onBindViewHolder(@NonNull EventViewHolder holder, int position) {
@@ -50,10 +68,19 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         holder.locationText.setText(event.getLocation());
         holder.organiserText.setText(event.getOrganiser());
         holder.typeText.setText(event.getType());
+        holder.statusText.setText(event.getStatus());
 
-        int color = ContextCompat.getColor(holder.itemView.getContext(),
+        int typeColor = ContextCompat.getColor(holder.itemView.getContext(),
                 colorForType(event.getType()));
-        holder.typeText.setBackgroundTintList(ColorStateList.valueOf(color));
+        holder.typeText.setBackgroundTintList(ColorStateList.valueOf(typeColor));
+
+        int statusColor = ContextCompat.getColor(holder.itemView.getContext(),
+                colorForStatus(event.getStatus()));
+        holder.statusText.setTextColor(statusColor);
+        TextViewCompat.setCompoundDrawableTintList(holder.statusText,
+                ColorStateList.valueOf(statusColor));
+
+        holder.itemView.setOnClickListener(v -> clickListener.onEventClick(event));
     }
 
     @Override
@@ -81,6 +108,21 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
     }
 
     /**
+     * Maps an event status name to its colour resource.
+     */
+    @ColorRes
+    private static int colorForStatus(String status) {
+        switch (status) {
+            case "Completed":
+                return R.color.status_completed;
+            case "Cancelled":
+                return R.color.status_cancelled;
+            default:
+                return R.color.status_upcoming;
+        }
+    }
+
+    /**
      * Holds references to the views of one card so they are looked up only once.
      */
     static class EventViewHolder extends RecyclerView.ViewHolder {
@@ -89,6 +131,7 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         final TextView dateText;
         final TextView locationText;
         final TextView organiserText;
+        final TextView statusText;
 
         EventViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -97,6 +140,7 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
             dateText = itemView.findViewById(R.id.text_event_date);
             locationText = itemView.findViewById(R.id.text_event_location);
             organiserText = itemView.findViewById(R.id.text_event_organiser);
+            statusText = itemView.findViewById(R.id.text_event_status);
         }
     }
 }

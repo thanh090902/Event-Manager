@@ -4,28 +4,43 @@ import android.app.DatePickerDialog;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.Menu;
 import android.view.MenuItem;
+import android.widget.RadioGroup;
 import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
+import com.thanh.eventmanageradmin.data.EventDatabaseHelper;
 import com.thanh.eventmanageradmin.model.Event;
 
+import java.util.Arrays;
 import java.util.Calendar;
+import java.util.List;
 import java.util.Locale;
 
 /**
- * Form for creating a new event. Validates every field before saving
- * the event into {@link EventRepository} and returning to the list.
+ * Form for adding a new event or editing/deleting an existing one.
+ * Started without extras it adds; started with {@link #EXTRA_EVENT_ID} it edits that event.
+ * Every field is validated before the event is written to the SQLite database.
  */
-public class AddEventActivity extends AppCompatActivity {
+public class EventFormActivity extends AppCompatActivity {
+
+    /** Intent extra holding the id of the event to edit. */
+    public static final String EXTRA_EVENT_ID = "com.thanh.eventmanageradmin.EXTRA_EVENT_ID";
 
     private static final int NAME_MIN_LENGTH = 2;
     private static final int NAME_MAX_LENGTH = 50;
+
+    private EventDatabaseHelper dbHelper;
+    /** The event being edited, or null when adding a new event. */
+    private Event existingEvent;
 
     private TextInputLayout nameLayout;
     private TextInputLayout dateLayout;
@@ -36,16 +51,18 @@ public class AddEventActivity extends AppCompatActivity {
     private TextInputEditText locationEdit;
     private TextInputEditText organiserEdit;
     private Spinner typeSpinner;
+    private RadioGroup statusGroup;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_add_event);
-        setTitle(R.string.title_add_event);
+        setContentView(R.layout.activity_event_form);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
-        InsetsHelper.applySystemBarInsets(findViewById(R.id.add_root));
+        InsetsHelper.applySystemBarInsets(findViewById(R.id.form_root));
+
+        dbHelper = EventDatabaseHelper.getInstance(this);
 
         nameLayout = findViewById(R.id.layout_name);
         dateLayout = findViewById(R.id.layout_date);
@@ -56,6 +73,8 @@ public class AddEventActivity extends AppCompatActivity {
         locationEdit = findViewById(R.id.edit_location);
         organiserEdit = findViewById(R.id.edit_organiser);
         typeSpinner = findViewById(R.id.spinner_type);
+        statusGroup = findViewById(R.id.radio_group_status);
+        MaterialButton saveButton = findViewById(R.id.button_save);
 
         // Both the field and its calendar icon open the date picker
         dateEdit.setOnClickListener(v -> showDatePicker());
@@ -65,7 +84,68 @@ public class AddEventActivity extends AppCompatActivity {
         clearErrorOnEdit(locationEdit, locationLayout);
         clearErrorOnEdit(organiserEdit, organiserLayout);
 
-        findViewById(R.id.button_save).setOnClickListener(v -> saveEvent());
+        long eventId = getIntent().getLongExtra(EXTRA_EVENT_ID, Event.NO_ID);
+        if (eventId != Event.NO_ID) {
+            existingEvent = dbHelper.getEvent(eventId);
+            if (existingEvent == null) {
+                Toast.makeText(this, R.string.msg_event_not_found, Toast.LENGTH_SHORT).show();
+                finish();
+                return;
+            }
+            setTitle(R.string.title_edit_event);
+            saveButton.setText(R.string.btn_update_event);
+            // Only fill the fields on first creation; after rotation the views restore themselves
+            if (savedInstanceState == null) {
+                populateForm(existingEvent);
+            }
+        } else {
+            setTitle(R.string.title_add_event);
+        }
+
+        saveButton.setOnClickListener(v -> saveEvent());
+    }
+
+    /**
+     * Shows the Delete action only when editing an existing event.
+     */
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        if (existingEvent != null) {
+            getMenuInflater().inflate(R.menu.menu_event_form, menu);
+        }
+        return true;
+    }
+
+    /**
+     * Handles the Up arrow (close the screen) and the Delete action.
+     */
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        int id = item.getItemId();
+        if (id == android.R.id.home) {
+            finish();
+            return true;
+        } else if (id == R.id.action_delete) {
+            confirmDelete();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    /**
+     * Copies an existing event's values into the form fields.
+     */
+    private void populateForm(Event event) {
+        nameEdit.setText(event.getName());
+        dateEdit.setText(event.getDate());
+        locationEdit.setText(event.getLocation());
+        organiserEdit.setText(event.getOrganiser());
+
+        List<String> types = Arrays.asList(getResources().getStringArray(R.array.event_types));
+        int typeIndex = types.indexOf(event.getType());
+        typeSpinner.setSelection(Math.max(typeIndex, 0));
+
+        statusGroup.check(radioIdForStatus(event.getStatus()));
     }
 
     /**
@@ -97,7 +177,8 @@ public class AddEventActivity extends AppCompatActivity {
     }
 
     /**
-     * Validates the form; if everything is valid, stores the event and closes the screen.
+     * Validates the form; if everything is valid, inserts a new event or updates
+     * the existing one in the database, then closes the screen.
      */
     private void saveEvent() {
         if (!validateForm()) {
@@ -105,15 +186,52 @@ public class AddEventActivity extends AppCompatActivity {
             return;
         }
 
+        long id = existingEvent == null ? Event.NO_ID : existingEvent.getId();
         Event event = new Event(
+                id,
                 textOf(nameEdit),
                 textOf(dateEdit),
                 textOf(locationEdit),
                 textOf(organiserEdit),
-                typeSpinner.getSelectedItem().toString());
-        EventRepository.getInstance().addEvent(event);
+                typeSpinner.getSelectedItem().toString(),
+                selectedStatus());
 
-        Toast.makeText(this, getString(R.string.msg_event_added, event.getName()),
+        boolean success;
+        int messageRes;
+        if (existingEvent == null) {
+            success = dbHelper.insertEvent(event) != -1;
+            messageRes = R.string.msg_event_added;
+        } else {
+            success = dbHelper.updateEvent(event) == 1;
+            messageRes = R.string.msg_event_updated;
+        }
+
+        if (!success) {
+            Toast.makeText(this, R.string.msg_save_failed, Toast.LENGTH_LONG).show();
+            return;
+        }
+        Toast.makeText(this, getString(messageRes, event.getName()), Toast.LENGTH_SHORT).show();
+        finish();
+    }
+
+    /**
+     * Asks the user to confirm before permanently deleting the event.
+     */
+    private void confirmDelete() {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.dialog_delete_title)
+                .setMessage(getString(R.string.dialog_delete_message, existingEvent.getName()))
+                .setNegativeButton(R.string.dialog_cancel, null)
+                .setPositiveButton(R.string.action_delete, (dialog, which) -> deleteEvent())
+                .show();
+    }
+
+    /**
+     * Removes the event from the database and returns to the list.
+     */
+    private void deleteEvent() {
+        dbHelper.deleteEvent(existingEvent.getId());
+        Toast.makeText(this, getString(R.string.msg_event_deleted, existingEvent.getName()),
                 Toast.LENGTH_SHORT).show();
         finish();
     }
@@ -152,8 +270,34 @@ public class AddEventActivity extends AppCompatActivity {
         valid &= requireText(locationEdit, locationLayout, R.string.error_location_required);
         valid &= requireText(organiserEdit, organiserLayout, R.string.error_organiser_required);
 
-        // The type always has a value because the Spinner only offers the fixed list.
+        // Type and status always have a value: the Spinner and RadioGroup
+        // only offer fixed choices and each has a default selection.
         return valid;
+    }
+
+    /**
+     * Returns the status text for the checked radio button.
+     */
+    private String selectedStatus() {
+        int checkedId = statusGroup.getCheckedRadioButtonId();
+        if (checkedId == R.id.radio_completed) {
+            return getString(R.string.status_completed);
+        } else if (checkedId == R.id.radio_cancelled) {
+            return getString(R.string.status_cancelled);
+        }
+        return getString(R.string.status_upcoming);
+    }
+
+    /**
+     * Returns the radio button id matching a saved status value.
+     */
+    private int radioIdForStatus(String status) {
+        if (getString(R.string.status_completed).equals(status)) {
+            return R.id.radio_completed;
+        } else if (getString(R.string.status_cancelled).equals(status)) {
+            return R.id.radio_cancelled;
+        }
+        return R.id.radio_upcoming;
     }
 
     /**
@@ -195,17 +339,5 @@ public class AddEventActivity extends AppCompatActivity {
      */
     private static String textOf(TextInputEditText edit) {
         return edit.getText() == null ? "" : edit.getText().toString().trim();
-    }
-
-    /**
-     * Handles the Up arrow in the action bar by closing this screen.
-     */
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId() == android.R.id.home) {
-            finish();
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
     }
 }

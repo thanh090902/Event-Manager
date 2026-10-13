@@ -22,4 +22,9 @@
     <color name="type_seminar">#FF8E24AA</color>
     <color name="type_social">#FFF4511E</color>
     <color name="type_other">#FF757575</color>
+
+    <!-- One colour per event status, used for the status line on each card -->
+    <color name="status_upcoming">#FFEF6C00</color>
+    <color name="status_completed">#FF2E7D32</color>
+    <color name="status_cancelled">#FFC62828</color>
 </resources>

@@ -38,4 +38,12 @@
         <item name="android:textSize">@dimen/text_chip</item>
         <item name="android:textStyle">bold</item>
     </style>
+
+    <!-- One of the three equal-width status radio buttons on the form -->
+    <style name="Widget.EventManager.StatusRadio" parent="Widget.MaterialComponents.CompoundButton.RadioButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textSize">@dimen/text_body</item>
+    </style>
 </resources>

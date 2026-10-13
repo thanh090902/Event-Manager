@@ -6,16 +6,32 @@
     <string name="empty_events">No events yet.\nTap + to add your first event.</string>
     <string name="cd_add_event">Add event</string>
 
-    <!-- Add event screen -->
+    <!-- Add / edit event screen -->
     <string name="title_add_event">Add Event</string>
+    <string name="title_edit_event">Edit Event</string>
     <string name="hint_name">Event name</string>
     <string name="hint_date">Date (DD/MM/YYYY)</string>
     <string name="hint_location">Location</string>
     <string name="hint_organiser">Organiser</string>
     <string name="label_type">Event type</string>
+    <string name="label_status">Event status</string>
+    <string name="status_upcoming">Upcoming</string>
+    <string name="status_completed">Completed</string>
+    <string name="status_cancelled">Cancelled</string>
     <string name="btn_save_event">Save event</string>
+    <string name="btn_update_event">Update event</string>
     <string name="cd_pick_date">Pick a date</string>
+    <string name="action_delete">Delete</string>
     <string name="msg_event_added">Event \"%1$s\" added</string>
+    <string name="msg_event_updated">Event \"%1$s\" updated</string>
+    <string name="msg_event_deleted">Event \"%1$s\" deleted</string>
+    <string name="msg_save_failed">Could not save the event. Please try again.</string>
+    <string name="msg_event_not_found">This event no longer exists</string>
+
+    <!-- Delete confirmation dialog -->
+    <string name="dialog_delete_title">Delete event?</string>
+    <string name="dialog_delete_message">\"%1$s\" will be permanently deleted.</string>
+    <string name="dialog_cancel">Cancel</string>
 
     <!-- Validation errors -->
     <string name="error_name_required">Please enter the event name</string>

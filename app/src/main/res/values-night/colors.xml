@@ -2,4 +2,9 @@
 <resources>
     <color name="screen_background">#FF121212</color>
     <color name="text_secondary">#FFB0B3B8</color>
+
+    <!-- Lighter status colours so they stay readable on dark cards -->
+    <color name="status_upcoming">#FFFFB74D</color>
+    <color name="status_completed">#FF81C784</color>
+    <color name="status_cancelled">#FFE57373</color>
 </resources>

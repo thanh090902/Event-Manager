@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Add Event screen: form with validated fields, DatePicker and type Spinner -->
+<!-- Add/Edit Event screen: validated fields, DatePicker, type Spinner and status radio buttons -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/add_root"
+    android:id="@+id/form_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    tools:context=".AddEventActivity">
+    tools:context=".EventFormActivity">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -88,6 +88,38 @@
             android:layout_marginBottom="@dimen/screen_padding"
             android:entries="@array/event_types"
             android:spinnerMode="dropdown" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/label_status"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_body" />
+
+        <!-- Status is a fixed list of three, so radio buttons show all choices at once -->
+        <RadioGroup
+            android:id="@+id/radio_group_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/screen_padding"
+            android:checkedButton="@id/radio_upcoming"
+            android:orientation="horizontal">
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/radio_upcoming"
+                style="@style/Widget.EventManager.StatusRadio"
+                android:text="@string/status_upcoming" />
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/radio_completed"
+                style="@style/Widget.EventManager.StatusRadio"
+                android:text="@string/status_completed" />
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/radio_cancelled"
+                style="@style/Widget.EventManager.StatusRadio"
+                android:text="@string/status_cancelled" />
+        </RadioGroup>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_save"

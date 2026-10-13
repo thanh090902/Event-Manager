@@ -22,7 +22,7 @@
         </activity>
 
         <activity
-            android:name=".AddEventActivity"
+            android:name=".EventFormActivity"
             android:parentActivityName=".MainActivity"
             android:windowSoftInputMode="adjustResize" />
     </application>
