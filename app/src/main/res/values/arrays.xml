@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Allowed event types, shown in the Spinner on the Add Event screen -->
+    <string-array name="event_types">
+        <item>Conference</item>
+        <item>Workshop</item>
+        <item>Seminar</item>
+        <item>Social</item>
+        <item>Other</item>
+    </string-array>
+</resources>

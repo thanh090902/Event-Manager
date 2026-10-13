@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">Event Manager</string>
+
+    <!-- Main screen -->
+    <string name="title_events">Event Manager</string>
+    <string name="empty_events">No events yet.\nTap + to add your first event.</string>
+    <string name="cd_add_event">Add event</string>
+
+    <!-- Add event screen -->
+    <string name="title_add_event">Add Event</string>
+    <string name="hint_name">Event name</string>
+    <string name="hint_date">Date (DD/MM/YYYY)</string>
+    <string name="hint_location">Location</string>
+    <string name="hint_organiser">Organiser</string>
+    <string name="label_type">Event type</string>
+    <string name="btn_save_event">Save event</string>
+    <string name="cd_pick_date">Pick a date</string>
+    <string name="msg_event_added">Event \"%1$s\" added</string>
+
+    <!-- Validation errors -->
+    <string name="error_name_required">Please enter the event name</string>
+    <string name="error_name_length">Name must be between 2 and 50 characters</string>
+    <string name="error_date_required">Please choose the event date</string>
+    <string name="error_date_format">Date must be a valid date in DD/MM/YYYY format</string>
+    <string name="error_location_required">Please enter the location</string>
+    <string name="error_organiser_required">Please enter the organiser</string>
+    <string name="msg_fix_errors">Please fix the highlighted fields</string>
+</resources>

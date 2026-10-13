@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Outlined text field used on the Add Event form -->
+    <style name="Widget.EventManager.TextField" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">@dimen/field_spacing</item>
+    </style>
+
+    <!-- Event name on each list card -->
+    <style name="TextAppearance.EventManager.CardTitle" parent="TextAppearance.MaterialComponents.Subtitle1">
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Date/location/organiser lines on each list card -->
+    <style name="Widget.EventManager.CardDetail" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/detail_spacing</item>
+        <item name="android:drawablePadding">@dimen/icon_padding</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="drawableTint">@color/text_secondary</item>
+    </style>
+
+    <!-- Small coloured label showing the event type -->
+    <style name="Widget.EventManager.TypeChip" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingStart">@dimen/chip_padding_horizontal</item>
+        <item name="android:paddingEnd">@dimen/chip_padding_horizontal</item>
+        <item name="android:paddingTop">@dimen/chip_padding_vertical</item>
+        <item name="android:paddingBottom">@dimen/chip_padding_vertical</item>
+        <item name="android:background">@drawable/bg_type_chip</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">@dimen/text_chip</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>
