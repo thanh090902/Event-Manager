@@ -1,43 +1,80 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Main screen: list of all events with a FAB to add a new one -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Main screen: search box, active filters, list of events and a FAB to add one -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     tools:context=".MainActivity">
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recycler_events"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:clipToPadding="false"
-        android:paddingTop="@dimen/card_margin_vertical"
-        android:paddingBottom="@dimen/list_bottom_padding"
-        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-        tools:listitem="@layout/item_event" />
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/layout_search"
+        style="@style/Widget.EventManager.TextField"
+        android:layout_marginHorizontal="@dimen/card_margin_horizontal"
+        android:layout_marginTop="@dimen/field_spacing"
+        android:layout_marginBottom="0dp"
+        android:hint="@string/hint_search_events"
+        app:endIconContentDescription="@string/cd_advanced_search"
+        app:endIconDrawable="@drawable/ic_tune"
+        app:endIconMode="custom"
+        app:startIconDrawable="@drawable/ic_search">
 
-    <TextView
-        android:id="@+id/text_empty"
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edit_search"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:imeOptions="actionSearch"
+            android:inputType="text" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.chip.Chip
+        android:id="@+id/chip_filter"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:gravity="center"
-        android:padding="@dimen/screen_padding"
-        android:text="@string/empty_events"
-        android:textColor="@color/text_secondary"
-        android:textSize="@dimen/text_title"
+        android:layout_marginHorizontal="@dimen/card_margin_horizontal"
         android:visibility="gone"
-        app:drawableTopCompat="@drawable/ic_event"
+        app:closeIconEnabled="true"
+        tools:text="Organiser: IT Society"
         tools:visibility="visible" />
 
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fab_add_event"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|end"
-        android:layout_margin="@dimen/fab_margin"
-        android:contentDescription="@string/cd_add_event"
-        app:srcCompat="@drawable/ic_add" />
-</FrameLayout>
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler_events"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingTop="@dimen/card_margin_vertical"
+            android:paddingBottom="@dimen/list_bottom_padding"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_event" />
+
+        <TextView
+            android:id="@+id/text_empty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:padding="@dimen/screen_padding"
+            android:text="@string/empty_events"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_title"
+            android:visibility="gone"
+            app:drawableTopCompat="@drawable/ic_event"
+            tools:visibility="visible" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab_add_event"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="@dimen/fab_margin"
+            android:contentDescription="@string/cd_add_event"
+            app:srcCompat="@drawable/ic_add" />
+    </FrameLayout>
+</LinearLayout>

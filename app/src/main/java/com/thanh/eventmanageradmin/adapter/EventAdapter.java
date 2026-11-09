@@ -1,5 +1,6 @@
 package com.thanh.eventmanageradmin.adapter;
 
+import android.content.Context;
 import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -58,28 +59,12 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
     }
 
     /**
-     * Fills a card with the event's details and colours the type label and status line.
+     * Fills a card and makes it open the tapped event.
      */
     @Override
     public void onBindViewHolder(@NonNull EventViewHolder holder, int position) {
         Event event = events.get(position);
-        holder.nameText.setText(event.getName());
-        holder.dateText.setText(event.getDate());
-        holder.locationText.setText(event.getLocation());
-        holder.organiserText.setText(event.getOrganiser());
-        holder.typeText.setText(event.getType());
-        holder.statusText.setText(event.getStatus());
-
-        int typeColor = ContextCompat.getColor(holder.itemView.getContext(),
-                colorForType(event.getType()));
-        holder.typeText.setBackgroundTintList(ColorStateList.valueOf(typeColor));
-
-        int statusColor = ContextCompat.getColor(holder.itemView.getContext(),
-                colorForStatus(event.getStatus()));
-        holder.statusText.setTextColor(statusColor);
-        TextViewCompat.setCompoundDrawableTintList(holder.statusText,
-                ColorStateList.valueOf(statusColor));
-
+        holder.bind(event);
         holder.itemView.setOnClickListener(v -> clickListener.onEventClick(event));
     }
 
@@ -124,16 +109,18 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
 
     /**
      * Holds references to the views of one card so they are looked up only once.
+     * Also used by the event details screen, which shows the same card.
      */
-    static class EventViewHolder extends RecyclerView.ViewHolder {
+    public static class EventViewHolder extends RecyclerView.ViewHolder {
         final TextView nameText;
         final TextView typeText;
         final TextView dateText;
         final TextView locationText;
         final TextView organiserText;
         final TextView statusText;
+        final TextView sessionsText;
 
-        EventViewHolder(@NonNull View itemView) {
+        public EventViewHolder(@NonNull View itemView) {
             super(itemView);
             nameText = itemView.findViewById(R.id.text_event_name);
             typeText = itemView.findViewById(R.id.text_event_type);
@@ -141,6 +128,30 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
             locationText = itemView.findViewById(R.id.text_event_location);
             organiserText = itemView.findViewById(R.id.text_event_organiser);
             statusText = itemView.findViewById(R.id.text_event_status);
+            sessionsText = itemView.findViewById(R.id.text_event_sessions);
+        }
+
+        /**
+         * Fills the card with the event's details and colours the type label and status.
+         */
+        public void bind(Event event) {
+            Context context = itemView.getContext();
+            nameText.setText(event.getName());
+            dateText.setText(event.getDate());
+            locationText.setText(event.getLocation());
+            organiserText.setText(event.getOrganiser());
+            typeText.setText(event.getType());
+            statusText.setText(event.getStatus());
+            sessionsText.setText(context.getString(R.string.sessions_total,
+                    event.getSessionCount()));
+
+            int typeColor = ContextCompat.getColor(context, colorForType(event.getType()));
+            typeText.setBackgroundTintList(ColorStateList.valueOf(typeColor));
+
+            int statusColor = ContextCompat.getColor(context, colorForStatus(event.getStatus()));
+            statusText.setTextColor(statusColor);
+            TextViewCompat.setCompoundDrawableTintList(statusText,
+                    ColorStateList.valueOf(statusColor));
         }
     }
 }

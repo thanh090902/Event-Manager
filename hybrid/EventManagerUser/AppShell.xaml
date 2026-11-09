@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="EventManagerUser.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:EventManagerUser.Pages"
+    Title="Event Finder">
+
+    <TabBar>
+        <ShellContent
+            Title="Events"
+            ContentTemplate="{DataTemplate pages:EventListPage}"
+            Route="events" />
+        <ShellContent
+            Title="Favourites"
+            ContentTemplate="{DataTemplate pages:FavouritesPage}"
+            Route="favourites" />
+    </TabBar>
+</Shell>

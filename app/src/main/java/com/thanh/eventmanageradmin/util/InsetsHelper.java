@@ -1,4 +1,4 @@
-package com.thanh.eventmanageradmin;
+package com.thanh.eventmanageradmin.util;
 
 import android.view.View;
 

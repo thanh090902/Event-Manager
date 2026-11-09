@@ -8,4 +8,14 @@
         <item>Social</item>
         <item>Other</item>
     </string-array>
+
+    <!-- Allowed session types, shown in the Spinner on the session form -->
+    <string-array name="session_types">
+        <item>Workshop</item>
+        <item>Presentation</item>
+        <item>Panel Discussion</item>
+        <item>Networking</item>
+        <item>Keynote</item>
+        <item>Others</item>
+    </string-array>
 </resources>

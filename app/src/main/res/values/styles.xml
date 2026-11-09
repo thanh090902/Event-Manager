@@ -46,4 +46,9 @@
         <item name="android:layout_weight">1</item>
         <item name="android:textSize">@dimen/text_body</item>
     </style>
+
+    <!-- Heading above a group of content, e.g. the session list -->
+    <style name="TextAppearance.EventManager.Section" parent="TextAppearance.MaterialComponents.Subtitle1">
+        <item name="android:textStyle">bold</item>
+    </style>
 </resources>

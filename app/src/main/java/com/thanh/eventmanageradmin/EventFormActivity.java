@@ -1,10 +1,6 @@
 package com.thanh.eventmanageradmin;
 
-import android.app.DatePickerDialog;
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.RadioGroup;
 import android.widget.Spinner;
@@ -19,16 +15,19 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.thanh.eventmanageradmin.data.EventDatabaseHelper;
 import com.thanh.eventmanageradmin.model.Event;
+import com.thanh.eventmanageradmin.util.DateValidator;
+import com.thanh.eventmanageradmin.util.FormUtils;
+import com.thanh.eventmanageradmin.util.InputValidator;
+import com.thanh.eventmanageradmin.util.InsetsHelper;
 
 import java.util.Arrays;
-import java.util.Calendar;
 import java.util.List;
-import java.util.Locale;
 
 /**
- * Form for adding a new event or editing/deleting an existing one.
+ * Form for adding a new event or editing an existing one.
  * Started without extras it adds; started with {@link #EXTRA_EVENT_ID} it edits that event.
- * Every field is validated before the event is written to the SQLite database.
+ * Every field is validated, duplicates are rejected, and the details are shown back to the
+ * user for confirmation before the event is written to the SQLite database.
  */
 public class EventFormActivity extends AppCompatActivity {
 
@@ -46,10 +45,15 @@ public class EventFormActivity extends AppCompatActivity {
     private TextInputLayout dateLayout;
     private TextInputLayout locationLayout;
     private TextInputLayout organiserLayout;
+    private TextInputLayout emailLayout;
+    private TextInputLayout phoneLayout;
     private TextInputEditText nameEdit;
     private TextInputEditText dateEdit;
     private TextInputEditText locationEdit;
     private TextInputEditText organiserEdit;
+    private TextInputEditText descriptionEdit;
+    private TextInputEditText emailEdit;
+    private TextInputEditText phoneEdit;
     private Spinner typeSpinner;
     private RadioGroup statusGroup;
 
@@ -68,21 +72,29 @@ public class EventFormActivity extends AppCompatActivity {
         dateLayout = findViewById(R.id.layout_date);
         locationLayout = findViewById(R.id.layout_location);
         organiserLayout = findViewById(R.id.layout_organiser);
+        emailLayout = findViewById(R.id.layout_email);
+        phoneLayout = findViewById(R.id.layout_phone);
         nameEdit = findViewById(R.id.edit_name);
         dateEdit = findViewById(R.id.edit_date);
         locationEdit = findViewById(R.id.edit_location);
         organiserEdit = findViewById(R.id.edit_organiser);
+        descriptionEdit = findViewById(R.id.edit_description);
+        emailEdit = findViewById(R.id.edit_email);
+        phoneEdit = findViewById(R.id.edit_phone);
         typeSpinner = findViewById(R.id.spinner_type);
         statusGroup = findViewById(R.id.radio_group_status);
         MaterialButton saveButton = findViewById(R.id.button_save);
 
         // Both the field and its calendar icon open the date picker
-        dateEdit.setOnClickListener(v -> showDatePicker());
-        dateLayout.setEndIconOnClickListener(v -> showDatePicker());
+        dateEdit.setOnClickListener(v -> FormUtils.showDatePicker(this, dateEdit));
+        dateLayout.setEndIconOnClickListener(v -> FormUtils.showDatePicker(this, dateEdit));
 
-        clearErrorOnEdit(nameEdit, nameLayout);
-        clearErrorOnEdit(locationEdit, locationLayout);
-        clearErrorOnEdit(organiserEdit, organiserLayout);
+        FormUtils.clearErrorOnEdit(nameEdit, nameLayout);
+        FormUtils.clearErrorOnEdit(dateEdit, dateLayout);
+        FormUtils.clearErrorOnEdit(locationEdit, locationLayout);
+        FormUtils.clearErrorOnEdit(organiserEdit, organiserLayout);
+        FormUtils.clearErrorOnEdit(emailEdit, emailLayout);
+        FormUtils.clearErrorOnEdit(phoneEdit, phoneLayout);
 
         long eventId = getIntent().getLongExtra(EXTRA_EVENT_ID, Event.NO_ID);
         if (eventId != Event.NO_ID) {
@@ -102,31 +114,16 @@ public class EventFormActivity extends AppCompatActivity {
             setTitle(R.string.title_add_event);
         }
 
-        saveButton.setOnClickListener(v -> saveEvent());
+        saveButton.setOnClickListener(v -> onSaveClicked());
     }
 
     /**
-     * Shows the Delete action only when editing an existing event.
-     */
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        if (existingEvent != null) {
-            getMenuInflater().inflate(R.menu.menu_event_form, menu);
-        }
-        return true;
-    }
-
-    /**
-     * Handles the Up arrow (close the screen) and the Delete action.
+     * Handles the Up arrow by closing this screen.
      */
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        int id = item.getItemId();
-        if (id == android.R.id.home) {
+        if (item.getItemId() == android.R.id.home) {
             finish();
-            return true;
-        } else if (id == R.id.action_delete) {
-            confirmDelete();
             return true;
         }
         return super.onOptionsItemSelected(item);
@@ -140,6 +137,9 @@ public class EventFormActivity extends AppCompatActivity {
         dateEdit.setText(event.getDate());
         locationEdit.setText(event.getLocation());
         organiserEdit.setText(event.getOrganiser());
+        descriptionEdit.setText(event.getDescription());
+        emailEdit.setText(event.getEmail());
+        phoneEdit.setText(event.getPhone());
 
         List<String> types = Arrays.asList(getResources().getStringArray(R.array.event_types));
         int typeIndex = types.indexOf(event.getType());
@@ -149,53 +149,61 @@ public class EventFormActivity extends AppCompatActivity {
     }
 
     /**
-     * Opens a DatePickerDialog (starting at the current value or today)
-     * and writes the chosen date into the field as DD/MM/YYYY.
+     * Validates the form and, if it is valid, shows the details for confirmation.
      */
-    private void showDatePicker() {
-        Calendar calendar = Calendar.getInstance();
-        String current = textOf(dateEdit);
-        if (DateValidator.isValidDate(current)) {
-            String[] parts = current.split("/");
-            calendar.set(Integer.parseInt(parts[2]),
-                    Integer.parseInt(parts[1]) - 1,
-                    Integer.parseInt(parts[0]));
-        }
-
-        DatePickerDialog dialog = new DatePickerDialog(this,
-                (view, year, month, dayOfMonth) -> {
-                    // month is 0-based in DatePicker, so add 1 for display
-                    String date = String.format(Locale.UK, "%02d/%02d/%04d",
-                            dayOfMonth, month + 1, year);
-                    dateEdit.setText(date);
-                    dateLayout.setError(null);
-                },
-                calendar.get(Calendar.YEAR),
-                calendar.get(Calendar.MONTH),
-                calendar.get(Calendar.DAY_OF_MONTH));
-        dialog.show();
-    }
-
-    /**
-     * Validates the form; if everything is valid, inserts a new event or updates
-     * the existing one in the database, then closes the screen.
-     */
-    private void saveEvent() {
+    private void onSaveClicked() {
         if (!validateForm()) {
             Toast.makeText(this, R.string.msg_fix_errors, Toast.LENGTH_SHORT).show();
             return;
         }
+        Event event = buildEvent();
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.dialog_confirm_title)
+                .setMessage(buildSummary(event))
+                .setNegativeButton(R.string.btn_back_to_edit, null)
+                .setPositiveButton(R.string.btn_confirm, (dialog, which) -> saveEvent(event))
+                .show();
+    }
 
-        long id = existingEvent == null ? Event.NO_ID : existingEvent.getId();
-        Event event = new Event(
-                id,
-                textOf(nameEdit),
-                textOf(dateEdit),
-                textOf(locationEdit),
-                textOf(organiserEdit),
+    private Event buildEvent() {
+        return new Event(
+                currentId(),
+                FormUtils.textOf(nameEdit),
+                FormUtils.textOf(dateEdit),
+                FormUtils.textOf(locationEdit),
+                FormUtils.textOf(organiserEdit),
                 typeSpinner.getSelectedItem().toString(),
-                selectedStatus());
+                selectedStatus(),
+                FormUtils.textOf(descriptionEdit),
+                FormUtils.textOf(emailEdit),
+                FormUtils.textOf(phoneEdit));
+    }
 
+    private long currentId() {
+        return existingEvent == null ? Event.NO_ID : existingEvent.getId();
+    }
+
+    private String buildSummary(Event event) {
+        return line(R.string.label_name, event.getName())
+                + line(R.string.label_date, event.getDate())
+                + line(R.string.label_location, event.getLocation())
+                + line(R.string.label_organiser, event.getOrganiser())
+                + line(R.string.label_type_short, event.getType())
+                + line(R.string.label_status_short, event.getStatus())
+                + line(R.string.label_description, event.getDescription())
+                + line(R.string.label_email, event.getEmail())
+                + line(R.string.label_phone, event.getPhone());
+    }
+
+    private String line(int labelRes, String value) {
+        String shown = value.isEmpty() ? getString(R.string.not_provided) : value;
+        return getString(R.string.detail_line, getString(labelRes), shown) + "\n";
+    }
+
+    /**
+     * Inserts the new event or updates the existing one, then closes the screen.
+     */
+    private void saveEvent(Event event) {
         boolean success;
         int messageRes;
         if (existingEvent == null) {
@@ -215,28 +223,6 @@ public class EventFormActivity extends AppCompatActivity {
     }
 
     /**
-     * Asks the user to confirm before permanently deleting the event.
-     */
-    private void confirmDelete() {
-        new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.dialog_delete_title)
-                .setMessage(getString(R.string.dialog_delete_message, existingEvent.getName()))
-                .setNegativeButton(R.string.dialog_cancel, null)
-                .setPositiveButton(R.string.action_delete, (dialog, which) -> deleteEvent())
-                .show();
-    }
-
-    /**
-     * Removes the event from the database and returns to the list.
-     */
-    private void deleteEvent() {
-        dbHelper.deleteEvent(existingEvent.getId());
-        Toast.makeText(this, getString(R.string.msg_event_deleted, existingEvent.getName()),
-                Toast.LENGTH_SHORT).show();
-        finish();
-    }
-
-    /**
      * Checks every field and shows an error under each invalid one.
      * All fields are checked (not just the first failure) so the user sees every problem at once.
      *
@@ -245,7 +231,7 @@ public class EventFormActivity extends AppCompatActivity {
     private boolean validateForm() {
         boolean valid = true;
 
-        String name = textOf(nameEdit);
+        String name = FormUtils.textOf(nameEdit);
         if (name.isEmpty()) {
             nameLayout.setError(getString(R.string.error_name_required));
             valid = false;
@@ -256,7 +242,7 @@ public class EventFormActivity extends AppCompatActivity {
             nameLayout.setError(null);
         }
 
-        String date = textOf(dateEdit);
+        String date = FormUtils.textOf(dateEdit);
         if (date.isEmpty()) {
             dateLayout.setError(getString(R.string.error_date_required));
             valid = false;
@@ -267,8 +253,32 @@ public class EventFormActivity extends AppCompatActivity {
             dateLayout.setError(null);
         }
 
-        valid &= requireText(locationEdit, locationLayout, R.string.error_location_required);
-        valid &= requireText(organiserEdit, organiserLayout, R.string.error_organiser_required);
+        valid &= FormUtils.requireText(locationEdit, locationLayout,
+                getString(R.string.error_location_required));
+        valid &= FormUtils.requireText(organiserEdit, organiserLayout,
+                getString(R.string.error_organiser_required));
+
+        // Optional fields are only checked when something was entered
+        String email = FormUtils.textOf(emailEdit);
+        if (!email.isEmpty() && !InputValidator.isValidEmail(email)) {
+            emailLayout.setError(getString(R.string.error_email_format));
+            valid = false;
+        } else {
+            emailLayout.setError(null);
+        }
+
+        String phone = FormUtils.textOf(phoneEdit);
+        if (!phone.isEmpty() && !InputValidator.isValidPhone(phone)) {
+            phoneLayout.setError(getString(R.string.error_phone_format));
+            valid = false;
+        } else {
+            phoneLayout.setError(null);
+        }
+
+        if (valid && dbHelper.eventExists(name, date, currentId())) {
+            nameLayout.setError(getString(R.string.error_event_duplicate));
+            valid = false;
+        }
 
         // Type and status always have a value: the Spinner and RadioGroup
         // only offer fixed choices and each has a default selection.
@@ -298,46 +308,5 @@ public class EventFormActivity extends AppCompatActivity {
             return R.id.radio_cancelled;
         }
         return R.id.radio_upcoming;
-    }
-
-    /**
-     * Shows the given error if the field is blank, otherwise clears it.
-     *
-     * @return true if the field has text
-     */
-    private boolean requireText(TextInputEditText edit, TextInputLayout layout, int errorRes) {
-        if (textOf(edit).isEmpty()) {
-            layout.setError(getString(errorRes));
-            return false;
-        }
-        layout.setError(null);
-        return true;
-    }
-
-    /**
-     * Removes a field's error message as soon as the user starts typing in it.
-     */
-    private void clearErrorOnEdit(TextInputEditText edit, TextInputLayout layout) {
-        edit.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                layout.setError(null);
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {
-            }
-        });
-    }
-
-    /**
-     * Returns the trimmed text of a field (never null).
-     */
-    private static String textOf(TextInputEditText edit) {
-        return edit.getText() == null ? "" : edit.getText().toString().trim();
     }
 }

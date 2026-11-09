@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Session details: all fields and a generated QR code -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/session_details_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".SessionDetailsActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <include
+            android:id="@+id/card_session"
+            layout="@layout/item_session" />
+
+        <TextView
+            android:id="@+id/text_session_id"
+            style="@style/Widget.EventManager.CardDetail"
+            android:layout_marginHorizontal="@dimen/screen_padding"
+            tools:text="Session ID: 1" />
+
+        <TextView
+            android:id="@+id/text_session_description"
+            style="@style/Widget.EventManager.CardDetail"
+            android:layout_marginHorizontal="@dimen/screen_padding"
+            tools:text="Welcome talk" />
+
+        <ImageView
+            android:id="@+id/image_session_qr"
+            android:layout_width="@dimen/qr_size"
+            android:layout_height="@dimen/qr_size"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/section_spacing"
+            android:contentDescription="@string/cd_session_qr" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="@dimen/section_spacing"
+            android:text="@string/label_session_qr"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_body" />
+    </LinearLayout>
+</ScrollView>

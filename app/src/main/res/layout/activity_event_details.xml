@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Event details: all fields, then the event's sessions with search and a FAB to add one -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/details_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".EventDetailsActivity">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/list_bottom_padding">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <include
+                android:id="@+id/card_event"
+                layout="@layout/item_event" />
+
+            <TextView
+                android:id="@+id/text_event_description"
+                style="@style/Widget.EventManager.CardDetail"
+                android:layout_marginHorizontal="@dimen/screen_padding"
+                app:drawableStartCompat="@drawable/ic_notes"
+                tools:text="Annual technology summit" />
+
+            <TextView
+                android:id="@+id/text_event_email"
+                style="@style/Widget.EventManager.CardDetail"
+                android:layout_marginHorizontal="@dimen/screen_padding"
+                android:autoLink="email"
+                android:textColorLink="?attr/colorPrimary"
+                app:drawableStartCompat="@drawable/ic_mail"
+                tools:text="info@example.com" />
+
+            <TextView
+                android:id="@+id/text_event_phone"
+                style="@style/Widget.EventManager.CardDetail"
+                android:layout_marginHorizontal="@dimen/screen_padding"
+                android:autoLink="phone"
+                android:textColorLink="?attr/colorPrimary"
+                app:drawableStartCompat="@drawable/ic_phone"
+                tools:text="+44 20 1234 5678" />
+
+            <TextView
+                android:id="@+id/text_sessions_total"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/screen_padding"
+                android:layout_marginTop="@dimen/section_spacing"
+                android:layout_marginBottom="@dimen/detail_spacing"
+                android:textAppearance="@style/TextAppearance.EventManager.Section"
+                tools:text="Sessions (3)" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.EventManager.TextField"
+                android:id="@+id/layout_session_search"
+                android:layout_marginHorizontal="@dimen/card_margin_horizontal"
+                android:hint="@string/hint_search_sessions"
+                app:startIconDrawable="@drawable/ic_search">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_session_search"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recycler_sessions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:listitem="@layout/item_session" />
+
+            <TextView
+                android:id="@+id/text_sessions_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="@dimen/screen_padding"
+                android:text="@string/empty_sessions"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_body"
+                android:visibility="gone" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_add_session"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="@dimen/fab_margin"
+        android:contentDescription="@string/cd_add_session"
+        app:srcCompat="@drawable/ic_add" />
+</FrameLayout>

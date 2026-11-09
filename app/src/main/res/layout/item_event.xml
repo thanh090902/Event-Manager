@@ -64,5 +64,11 @@
             android:textStyle="bold"
             app:drawableStartCompat="@drawable/ic_flag"
             tools:text="Upcoming" />
+
+        <TextView
+            android:id="@+id/text_event_sessions"
+            style="@style/Widget.EventManager.CardDetail"
+            app:drawableStartCompat="@drawable/ic_list"
+            tools:text="Sessions (3)" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

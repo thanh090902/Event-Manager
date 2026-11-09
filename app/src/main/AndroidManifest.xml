@@ -2,6 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Needed to upload events to the cloud and to check the connection first -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -22,8 +26,21 @@
         </activity>
 
         <activity
+            android:name=".EventDetailsActivity"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
             android:name=".EventFormActivity"
             android:parentActivityName=".MainActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".SessionDetailsActivity"
+            android:parentActivityName=".EventDetailsActivity" />
+
+        <activity
+            android:name=".SessionFormActivity"
+            android:parentActivityName=".EventDetailsActivity"
             android:windowSoftInputMode="adjustResize" />
     </application>
 

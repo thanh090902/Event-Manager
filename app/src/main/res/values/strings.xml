@@ -5,6 +5,27 @@
     <string name="title_events">Event Manager</string>
     <string name="empty_events">No events yet.\nTap + to add your first event.</string>
     <string name="cd_add_event">Add event</string>
+    <string name="empty_search">No events match your search.</string>
+    <string name="hint_search_events">Search by name or description</string>
+    <string name="cd_advanced_search">Advanced search</string>
+    <string name="action_upload">Upload to cloud</string>
+    <string name="sync_all_uploaded">All changes uploaded</string>
+    <string name="sync_pending">Changes not uploaded yet</string>
+    <string name="sync_uploading">Uploading…</string>
+    <string name="msg_upload_success">All events uploaded to the cloud</string>
+    <string name="msg_upload_no_network">No internet connection. Connect and try again.</string>
+    <string name="msg_upload_failed">Upload failed. Please try again.</string>
+    <string name="msg_upload_not_configured">Cloud database is not set up yet</string>
+
+    <!-- Advanced search -->
+    <string name="title_advanced_search">Advanced search</string>
+    <string name="hint_filter_date">Date (DD/MM/YYYY)</string>
+    <string name="hint_filter_organiser">Organiser</string>
+    <string name="btn_search">Search</string>
+    <string name="btn_clear">Clear</string>
+    <string name="filter_date">Date: %1$s</string>
+    <string name="filter_organiser">Organiser: %1$s</string>
+    <string name="filter_separator">" · "</string>
 
     <!-- Add / edit event screen -->
     <string name="title_add_event">Add Event</string>
@@ -22,6 +43,10 @@
     <string name="btn_update_event">Update event</string>
     <string name="cd_pick_date">Pick a date</string>
     <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="hint_description">Description (optional)</string>
+    <string name="hint_email">Contact email (optional)</string>
+    <string name="hint_phone">Contact phone (optional)</string>
     <string name="msg_event_added">Event \"%1$s\" added</string>
     <string name="msg_event_updated">Event \"%1$s\" updated</string>
     <string name="msg_event_deleted">Event \"%1$s\" deleted</string>
@@ -32,6 +57,62 @@
     <string name="dialog_delete_title">Delete event?</string>
     <string name="dialog_delete_message">\"%1$s\" will be permanently deleted.</string>
     <string name="dialog_cancel">Cancel</string>
+    <string name="dialog_delete_with_sessions">\"%1$s\" and its %2$d session(s) will be permanently deleted.</string>
+
+    <!-- Confirm details dialog -->
+    <string name="dialog_confirm_title">Confirm event details</string>
+    <string name="dialog_confirm_session_title">Confirm session details</string>
+    <string name="btn_back_to_edit">Back to edit</string>
+    <string name="btn_confirm">Confirm</string>
+    <string name="detail_line">%1$s: %2$s</string>
+    <string name="label_name">Name</string>
+    <string name="label_date">Date</string>
+    <string name="label_location">Location</string>
+    <string name="label_organiser">Organiser</string>
+    <string name="label_type_short">Type</string>
+    <string name="label_status_short">Status</string>
+    <string name="label_description">Description</string>
+    <string name="label_email">Email</string>
+    <string name="label_phone">Phone</string>
+    <string name="label_time">Time</string>
+    <string name="label_speaker">Speaker</string>
+    <string name="label_room">Room</string>
+    <string name="not_provided">Not provided</string>
+
+    <!-- Event details screen -->
+    <string name="title_event_details">Event Details</string>
+    <string name="sessions_total">Sessions (%1$d)</string>
+    <string name="hint_search_sessions">Search sessions by name or description</string>
+    <string name="empty_sessions">No sessions yet. Tap + to add one.</string>
+    <string name="empty_sessions_search">No sessions match your search.</string>
+    <string name="cd_add_session">Add session</string>
+    <string name="action_export_schedule">Share schedule</string>
+    <string name="schedule_title">%1$s – %2$s session schedule</string>
+    <string name="schedule_line">%1$s  %2$s (%3$s)</string>
+    <string name="msg_no_sessions_to_export">This event has no sessions to share</string>
+
+    <!-- Session screens -->
+    <string name="title_add_session">Add Session</string>
+    <string name="title_edit_session">Edit Session</string>
+    <string name="title_session_details">Session Details</string>
+    <string name="hint_session_name">Session name</string>
+    <string name="hint_session_time">Time (HH:mm)</string>
+    <string name="hint_speaker">Speaker (optional)</string>
+    <string name="hint_room">Room (optional)</string>
+    <string name="label_session_type">Session type</string>
+    <string name="btn_save_session">Save session</string>
+    <string name="btn_update_session">Update session</string>
+    <string name="cd_pick_time">Pick a time</string>
+    <string name="session_id">Session ID: %1$d</string>
+    <string name="cd_session_qr">QR code with the session details</string>
+    <string name="label_session_qr">Scan to save the session details</string>
+    <string name="msg_session_added">Session \"%1$s\" added</string>
+    <string name="msg_session_updated">Session \"%1$s\" updated</string>
+    <string name="msg_session_deleted">Session \"%1$s\" deleted</string>
+    <string name="msg_session_not_found">This session no longer exists</string>
+    <string name="dialog_delete_session_title">Delete session?</string>
+    <string name="qr_event">Event</string>
+    <string name="qr_session">Session</string>
 
     <!-- Validation errors -->
     <string name="error_name_required">Please enter the event name</string>
@@ -40,5 +121,10 @@
     <string name="error_date_format">Date must be a valid date in DD/MM/YYYY format</string>
     <string name="error_location_required">Please enter the location</string>
     <string name="error_organiser_required">Please enter the organiser</string>
+    <string name="error_email_format">Please enter a valid email, e.g. name@example.com</string>
+    <string name="error_phone_format">Please enter a valid phone number (7 to 15 digits)</string>
+    <string name="error_event_duplicate">An event with this name and date already exists</string>
+    <string name="error_session_name_required">Please enter the session name</string>
+    <string name="error_session_time_required">Please choose the session time</string>
     <string name="msg_fix_errors">Please fix the highlighted fields</string>
 </resources>

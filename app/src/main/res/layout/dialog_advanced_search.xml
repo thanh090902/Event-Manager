@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Advanced search: find events by date and/or organiser -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/screen_padding"
+    android:paddingTop="@dimen/screen_padding">
+
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.EventManager.TextField"
+        android:id="@+id/layout_filter_date"
+        android:hint="@string/hint_filter_date"
+        app:endIconContentDescription="@string/cd_pick_date"
+        app:endIconDrawable="@drawable/ic_event"
+        app:endIconMode="custom">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edit_filter_date"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:cursorVisible="false"
+            android:focusable="false"
+            android:inputType="none" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.EventManager.TextField"
+        android:hint="@string/hint_filter_organiser">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edit_filter_organiser"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textCapWords" />
+    </com.google.android.material.textfield.TextInputLayout>
+</LinearLayout>

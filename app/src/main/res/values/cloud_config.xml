@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Firebase Realtime Database URL, without a trailing slash. Upload stays disabled
+         until this starts with https:// -->
+    <string name="firebase_database_url" translatable="false">https://event-manager-admin-c0b5a-default-rtdb.asia-southeast1.firebasedatabase.app</string>
+</resources>
