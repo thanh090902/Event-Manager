@@ -1,0 +1,40 @@
+<resources>
+    <string name="app_name">Tính BMI</string>
+
+    <!-- Input section -->
+    <string name="label_weight">Cân nặng</string>
+    <string name="label_height">Chiều cao</string>
+    <string name="hint_weight">Nhập cân nặng</string>
+    <string name="hint_height">Nhập chiều cao</string>
+    <string name="hint_feet">Feet</string>
+    <string name="hint_inches">Inch</string>
+
+    <!-- Buttons -->
+    <string name="button_calculate">Tính BMI</string>
+    <string name="button_reset">Nhập lại</string>
+
+    <!-- Result -->
+    <string name="result_title">Chỉ số BMI của bạn</string>
+    <string name="healthy_range">Khoảng BMI khỏe mạnh: 18,5 – 24,9</string>
+
+    <!-- Error messages -->
+    <string name="error_required">Vui lòng nhập giá trị</string>
+    <string name="error_invalid_number">Vui lòng nhập số hợp lệ</string>
+    <string name="error_weight_range">Cân nặng phải từ %1$s đến %2$s %3$s</string>
+    <string name="error_height_range">Chiều cao phải từ %1$s đến %2$s %3$s</string>
+    <string name="error_feet_range">Phải từ %1$s đến %2$s</string>
+    <string name="error_inches_range">Phải từ 0 đến %1$s</string>
+    <string name="error_height_total">Chiều cao phải từ %1$s đến %2$s</string>
+
+    <!-- BMI categories -->
+    <string name="category_underweight">Thiếu cân</string>
+    <string name="category_normal">Bình thường</string>
+    <string name="category_overweight">Thừa cân</string>
+    <string name="category_obese">Béo phì</string>
+
+    <!-- Short feedback for each category -->
+    <string name="advice_underweight">Bạn đang dưới mức cân nặng khỏe mạnh. Hãy ăn uống đầy đủ và cân bằng dinh dưỡng hơn.</string>
+    <string name="advice_normal">Tuyệt vời! Cân nặng của bạn đang ở mức khỏe mạnh. Hãy tiếp tục duy trì thói quen tốt.</string>
+    <string name="advice_overweight">Bạn hơi vượt mức khỏe mạnh. Tập thể dục đều đặn và ăn uống cân bằng sẽ giúp ích.</string>
+    <string name="advice_obese">BMI của bạn ở mức béo phì. Bạn nên gặp bác sĩ để được tư vấn.</string>
+</resources>

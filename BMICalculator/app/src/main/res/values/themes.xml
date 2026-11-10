@@ -1,0 +1,59 @@
+<resources>
+    <!-- Base application theme. -->
+    <style name="Theme.BMICalculator" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/primary_light</item>
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="android:colorBackground">@color/background_light</item>
+        <!-- selected unit button -->
+        <item name="colorSecondaryContainer">@color/secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/primary_dark</item>
+        <!-- result card background -->
+        <item name="colorSurface">@color/white</item>
+        <item name="colorSurfaceContainerLow">@color/white</item>
+    </style>
+
+    <!-- Title above each input group (Weight, Height) -->
+    <style name="SectionLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/spacing_medium</item>
+        <item name="android:layout_marginBottom">@dimen/spacing_small</item>
+        <item name="android:textSize">@dimen/text_section_label</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+    </style>
+
+    <!-- Buttons inside the unit toggle groups -->
+    <style name="UnitToggleButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+    </style>
+
+    <!-- Number input fields -->
+    <style name="NumberInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="android:layout_marginTop">@dimen/spacing_small</item>
+        <item name="errorEnabled">true</item>
+    </style>
+
+    <style name="NumberEditText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:inputType">numberDecimal</item>
+        <!-- also allow comma, some keyboards use it as decimal separator -->
+        <item name="android:digits">0123456789.,</item>
+        <item name="android:maxLength">6</item>
+        <item name="android:imeOptions">actionNext</item>
+    </style>
+
+    <!-- Labels under the colour scale -->
+    <style name="ScaleLabel">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">end</item>
+        <item name="android:textAppearance">?attr/textAppearanceLabelSmall</item>
+    </style>
+</resources>
+

@@ -1,0 +1,14 @@
+<resources>
+    <!-- Dark mode theme. -->
+    <style name="Theme.BMICalculator" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary_light</item>
+        <item name="colorOnPrimary">@color/primary_dark</item>
+        <item name="colorPrimaryContainer">@color/primary_dark</item>
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="android:colorBackground">@color/background_dark</item>
+        <item name="colorSecondaryContainer">@color/primary_dark</item>
+        <item name="colorOnSecondaryContainer">@color/primary_light</item>
+        <item name="colorSurface">@color/surface_dark</item>
+        <item name="colorSurfaceContainerLow">@color/surface_dark</item>
+    </style>
+</resources>

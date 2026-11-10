@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Lighter BMI colours so they are easy to read on a dark background -->
+    <color name="bmi_underweight">#FF64B5F6</color>
+    <color name="bmi_normal">#FF81C784</color>
+    <color name="bmi_overweight">#FFFFB74D</color>
+    <color name="bmi_obese">#FFE57373</color>
+</resources>
