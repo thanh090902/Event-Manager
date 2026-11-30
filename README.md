@@ -7,7 +7,6 @@ Thanh Thai · GCS220179
 | `app/` (Gradle project at the root) | **Event Manager** – Android admin app, coursework features a) to f) | Java |
 | `hybrid/event-finder/` | **Event Finder** – cross-platform user app, features g) and h) | React Native (JavaScript, Expo) |
 | `BMICalculator/` | Logbook Exercise 1 – BMI Calculator | Java |
-| `docs/` | Manual test instructions (TEST_INSTRUCTIONS.md) | – |
 
 Logbook Exercises 2 and 3 are earlier versions of the admin app:
 Exercise 2 is commit `7733c71`, Exercise 3 is commit `e6c9e8c`.

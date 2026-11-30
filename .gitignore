@@ -19,3 +19,4 @@ docs/*.pdf
 docs/*.docx
 *.pdf
 ~$*
+docs/TEST_INSTRUCTIONS.md
