@@ -43,3 +43,14 @@ test('the Favourites tab shows only starred events', async () => {
   await fireEvent.press(screen.getByLabelText('Remove from favourites'));
   expect(await screen.findByText('No favourite events found.')).toBeTruthy();
 });
+
+test('shows a loading message until the download finishes, not "No events found."', async () => {
+  let finish;
+  global.fetch = jest.fn(() => new Promise((resolve) => { finish = resolve; }));
+  await render(<App />);
+  expect(await screen.findByText('Loading events…')).toBeTruthy();
+  expect(screen.queryByText('No events found.')).toBeNull();
+  finish({ ok: true, status: 200, text: () => Promise.resolve(firebaseJson) });
+  expect(await screen.findByText('Greenwich Tech Fair')).toBeTruthy();
+  expect(screen.queryByText('Loading events…')).toBeNull();
+});

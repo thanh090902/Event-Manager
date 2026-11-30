@@ -17,11 +17,14 @@ export default function EventListScreen({ navigation, favouritesOnly = false }) 
   const [name, setName] = useState('');
   const [date, setDate] = useState('');
   const [refreshing, setRefreshing] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const refresh = useCallback(async () => {
+    setLoading(true);
     const result = await loadEvents();
     setEvents(result.events);
     setCloudMessage(result.message);
+    setLoading(false);
   }, []);
 
   // Reload every time the tab is opened, so new uploads from the admin app show up.
@@ -41,7 +44,11 @@ export default function EventListScreen({ navigation, favouritesOnly = false }) 
   const matches = filterEvents(source, name, date);
   let message = cloudMessage;
   if (!message && matches.length === 0) {
-    message = favouritesOnly ? 'No favourite events found.' : 'No events found.';
+    if (loading) {
+      message = 'Loading events…';
+    } else {
+      message = favouritesOnly ? 'No favourite events found.' : 'No events found.';
+    }
   }
 
   return (
