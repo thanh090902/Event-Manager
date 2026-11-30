@@ -13,3 +13,9 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Report, logbook and coursework documents are submitted separately
+docs/*.pdf
+docs/*.docx
+*.pdf
+~$*
