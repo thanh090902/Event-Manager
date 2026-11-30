@@ -20,3 +20,4 @@ docs/*.docx
 *.pdf
 ~$*
 docs/TEST_INSTRUCTIONS.md
+CLAUDE.md
