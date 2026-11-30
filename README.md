@@ -8,8 +8,7 @@ Thanh Thai · GCS220179
 | `hybrid/event-finder/` | **Event Finder** – cross-platform user app, features g) and h) | React Native (JavaScript, Expo) |
 | `BMICalculator/` | Logbook Exercise 1 – BMI Calculator | Java |
 
-Logbook Exercises 2 and 3 are earlier versions of the admin app:
-Exercise 2 is commit `6581b66`, Exercise 3 is commit `9b636f1`.
+Logbook Exercises 2 and 3 were built step by step into the admin app in `app/`.
 
 ## Event Manager (admin app)
 
